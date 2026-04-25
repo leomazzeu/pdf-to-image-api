@@ -4,6 +4,10 @@ import requests, base64, io
 
 app = Flask(__name__)
 
+@app.route('/', methods=['GET'])
+def health():
+    return jsonify({'status': 'ok'})
+
 @app.route('/convert', methods=['POST'])
 def convert():
     url = request.json.get('url')
